@@ -320,6 +320,63 @@ tbody tr:hover{background:#FFF8F3}
   .page-head h2{font-size:24px}
   .phero{padding:20px}.phero h2{font-size:22px}.ph-actions{margin-inline-start:0;width:100%}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:12px;gap:10px;flex-direction:column;align-items:flex-start}.kpi .v{font-size:18px}.kpi .bub{width:38px;height:38px;border-radius:12px}
 }
+
+/* البروفايل */
+.user-box .who-click{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer;border-radius:10px;padding:2px;transition:.15s}
+.user-box .who-click:hover .n{color:var(--coral)}
+.user-box.on{background:rgba(255,107,74,.16);box-shadow:inset 0 0 0 1px rgba(255,107,74,.35)}
+.avatar.img{background:#ddd center/cover no-repeat}
+.pf-cover{position:relative;height:190px;border-radius:28px;overflow:hidden;background:linear-gradient(118deg,var(--plum) 0%,#6B2C6F 55%,var(--coral) 125%)}
+.pf-cover::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.6px) 0 0/18px 18px;mask:linear-gradient(90deg,#000,transparent 70%)}
+.pf-cover i{position:absolute;border-radius:50%}
+.pf-cover i:nth-child(1){width:260px;height:260px;left:-60px;top:-120px;background:rgba(255,255,255,.08)}
+.pf-cover i:nth-child(2){width:170px;height:170px;left:260px;bottom:-110px;background:rgba(255,179,107,.3)}
+.pf-cover i:nth-child(3){width:90px;height:90px;right:38%;top:26px;background:rgba(139,92,246,.35);filter:blur(2px)}
+.pf-since{position:absolute;left:22px;top:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);color:#fff;border-radius:99px;padding:6px 14px;font-size:13px}
+.pf-head{position:relative;margin:-64px 22px 22px;display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.pf-av{position:relative;flex-shrink:0}
+.pf-av .avatar{width:128px;height:128px;border-radius:36px;font-size:52px;margin:0;border:6px solid var(--bg);box-shadow:0 18px 34px -16px rgba(33,24,46,.5)}
+.pf-av label{position:absolute;bottom:4px;left:4px;width:40px;height:40px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;border:3px solid var(--bg);transition:.15s}
+.pf-av label:hover{background:var(--coral)}
+.pf-av label .ic{width:18px;height:18px}
+.pf-id{padding-top:76px;min-width:0;flex:1}
+.pf-id h2{margin:0;font-size:30px;font-weight:800;line-height:1.2}
+.pf-id .brand-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;box-shadow:var(--shadow);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600;margin-top:8px}
+.pf-id .brand-chip i{width:9px;height:9px;border-radius:50%}
+.pf-id .bio{color:var(--ink2);margin-top:10px;max-width:560px;line-height:1.8}
+.pf-contacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pf-contacts a,.pf-contacts span{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:6px 12px;font-size:13px;color:var(--ink2);box-shadow:var(--shadow);text-decoration:none}
+.pf-contacts .ic{width:15px;height:15px;color:var(--coral)}
+.pf-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.pf-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.pf-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pf-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2);font-weight:600}
+.pf-form .full{grid-column:1/-1}
+.pf-form textarea{resize:vertical;min-height:80px}
+.pf-colors{display:flex;gap:10px;flex-wrap:wrap}
+.pf-colors button{width:34px;height:34px;border-radius:12px;border:0;cursor:pointer;position:relative;transition:.15s}
+.pf-colors button:hover{transform:scale(1.08)}
+.pf-colors button.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.pf-save{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.pf-dirty{font-size:13px;color:var(--sun);display:none}
+.pf-dirty.show{display:inline}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bdg{text-align:center;border-radius:18px;padding:14px 8px;background:#FAF6F1;position:relative}
+.bdg .m{width:48px;height:48px;border-radius:16px;margin:0 auto 8px;display:grid;place-items:center;color:#fff;font-size:20px;box-shadow:0 10px 18px -10px currentColor}
+.bdg .m .ic{width:22px;height:22px}
+.bdg .t{font-size:13px;font-weight:700}
+.bdg .d{font-size:11px;color:var(--muted);margin-top:2px}
+.bdg.locked{opacity:.55}
+.bdg.locked .m{background:#D9D0C6!important;box-shadow:none}
+.bdg .pr{height:4px;background:#EAE1D7;border-radius:99px;margin:8px 10px 0;overflow:hidden}
+.bdg .pr span{display:block;height:100%;background:var(--coral);border-radius:99px}
+.pf-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pf-stat{background:#FAF6F1;border-radius:16px;padding:14px}
+.pf-stat .v{font-size:22px;font-weight:800}
+.pf-stat .l{font-size:12px;color:var(--muted)}
+.pw-ok{color:var(--mint);font-size:13px;display:none}
+@media(max-width:980px){.pf-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pf-cover{height:150px;border-radius:22px}.pf-head{margin:-56px 6px 18px;gap:14px}.pf-av .avatar{width:100px;height:100px;font-size:40px;border-radius:30px}.pf-id{padding-top:0;flex-basis:100%}.pf-id h2{font-size:24px}.pf-form{grid-template-columns:minmax(0,1fr)}.badges{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-since{left:12px;top:12px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -400,6 +457,7 @@ const opts=(arr,sel)=>arr.map(v=>`<option ${v===sel?'selected':''}>${esc(v)}</op
 const val=id=>document.getElementById(id).value;
 const hash=s=>{let h=0;for(const ch of String(s||''))h=(h*31+ch.charCodeAt(0))%9973;return h};
 const avatar=n=>`<span class="avatar" style="background:${PALETTE[hash(n)%PALETTE.length]}">${esc((String(n||'?').trim()[0])||'?')}</span>`;
+const userAvatar=u=>u.photo?`<span class="avatar img" style="background-image:url('${u.photo}')"></span>`:`<span class="avatar" style="background:${u.color||PALETTE[hash(u.name)%PALETTE.length]}">${esc((String(u.name||'?').trim()[0])||'?')}</span>`;
 
 /* ---------- التنقل ---------- */
 let tab='dashboard',orderFilter='all',orderSearch='',orderView='list',draft=null;
@@ -407,7 +465,7 @@ const MENU_X='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentCol
 let MENU_ICON=null;
 function toggleMenu(force){const a=document.querySelector('aside'),b=document.getElementById('menuBtn');if(MENU_ICON===null)MENU_ICON=b.innerHTML;const open=force!==undefined?force:!a.classList.contains('open');a.classList.toggle('open',open);b.innerHTML=open?MENU_X:MENU_ICON;}
 function setTab(t){toggleMenu(false);tab=t;document.querySelectorAll('aside nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render();window.scrollTo(0,0);}
-function render(){const m=document.getElementById('main');({dashboard:renderDashboard,orders:renderOrders,customers:renderCustomers,products:renderProducts,settings:renderSettings})[tab](m);}
+function render(){const m=document.getElementById('main');({dashboard:renderDashboard,orders:renderOrders,customers:renderCustomers,products:renderProducts,settings:renderSettings,profile:renderProfile})[tab](m);document.getElementById('userBox').classList.toggle('on',tab==='profile');}
 function goFilter(s){orderFilter=s;orderView='list';setTab('orders');}
 function showModal(icon,title,body,foot){
   document.getElementById('modal').classList.remove('small');
@@ -780,6 +838,141 @@ function doSeed(){
   save();setTab('dashboard');toast('البيانات التجريبية اتضافت ✨');
 }
 
+/* ---------- البروفايل ---------- */
+const PFI={
+  phone:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+  stack:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+  rocket:'<path d="M5 15c-1 1-1.5 4-1.5 4s3-.5 4-1.5"/><path d="M14 4c3-1 6-1 6-1s0 3-1 6l-6 6-5-5 6-6Z"/><circle cx="15" cy="9" r="1.5"/>',
+  coin:'<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+  shield:'<path d="M12 3 4.5 6v6c0 4.5 3.2 8 7.5 9 4.3-1 7.5-4.5 7.5-9V6L12 3Z"/><path d="m9 12 2 2 4-4"/>'
+};
+const pfi=(k,st='')=>`<svg class="ic" ${st} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PFI[k]}</svg>`;
+const AV_COLORS=['#FF6B4A','#8B5CF6','#1FAA7C','#3D7BF5','#E0900C','#D6457A','#0EA5A4','#21182E'];
+let pfDraft=null;
+function updateUser(patch){
+  const users=getUsers();const k=users.findIndex(u=>u.id===currentUser.id);if(k<0)return;
+  Object.assign(users[k],patch);saveUsers(users);currentUser=users[k];refreshUserBox();
+}
+function renderProfile(m){
+  const u=currentUser;
+  pfDraft={name:u.name||'',brand:u.brand||'',id:u.id,bio:u.bio||'',gov:u.gov||'',fb:u.fb||'',ig:u.ig||'',color:u.color||PALETTE[hash(u.name)%PALETTE.length]};
+  const act=db.orders.filter(o=>o.status!=='cancelled');
+  const del=db.orders.filter(o=>o.status==='delivered');
+  const ret=db.orders.filter(o=>o.status==='returned').length;
+  const sales=del.reduce((a,o)=>a+subTotal(o)-(+o.discount||0),0);
+  const repeat=db.customers.filter(c=>act.filter(o=>o.customerId===c.id).length>1).length;
+  const days=u.created?Math.max(1,Math.ceil((Date.now()-new Date(u.created))/864e5)):null;
+  const B=[
+    ['flag','أول طلب','سجّلتي أول طلب',act.length,1,'#3D7BF5'],
+    ['stack','10 طلبات','عدّيتي 10 طلبات',act.length,10,'#8B5CF6'],
+    ['rocket','50 طلب','شغلك بيكبر',act.length,50,'#FF6B4A'],
+    ['coin','أول 1000 ج.م','مبيعات اتسلّمت',sales,1000,'#E0900C'],
+    ['heart','عميلة وفية','عميل رجع اشترى تاني',repeat,1,'#D6457A'],
+    ['shield','صفر مرتجعات','5 طلبات اتسلّمت من غير مرتجع',ret?0:del.length,5,'#1FAA7C']
+  ];
+  const got=B.filter(b=>b[3]>=b[4]).length;
+  const contacts=[
+    `<span>${pfi('phone')}<span dir="ltr">${esc(u.id)}</span></span>`,
+    u.gov?`<span>${pfi('pin')}${esc(u.gov)}</span>`:'',
+    u.fb?`<a href="${esc(/^https?:/.test(u.fb)?u.fb:'https://facebook.com/'+u.fb)}" target="_blank" rel="noopener">${pfi('link')}فيسبوك</a>`:'',
+    u.ig?`<a href="${esc(/^https?:/.test(u.ig)?u.ig:'https://instagram.com/'+u.ig.replace(/^@/,''))}" target="_blank" rel="noopener">${pfi('link')}إنستجرام</a>`:''
+  ].join('');
+  m.innerHTML=`
+  <div class="pf-cover"><i></i><i></i><i></i>${u.created?`<div class="pf-since">معانا من ${new Date(u.created).toLocaleDateString('ar-EG',{month:'long',year:'numeric'})}</div>`:''}</div>
+  <div class="pf-head">
+    <div class="pf-av" id="pfAv">${userAvatar(u)}<label title="غيّري الصورة">${pfi('cam')}<input type="file" accept="image/*" style="display:none" onchange="pfPhoto(this)"></label></div>
+    <div class="pf-id">
+      <h2>${esc(u.name)}</h2>
+      ${u.brand?`<span class="brand-chip"><i style="background:${pfDraft.color}"></i>${esc(u.brand)}</span>`:''}
+      ${u.bio?`<div class="bio">${esc(u.bio)}</div>`:''}
+      <div class="pf-contacts">${contacts}</div>
+    </div>
+  </div>
+  <div class="pf-grid">
+    <div class="pf-col">
+      <div class="card"><h3>✏️ بياناتي</h3>
+        <div class="pf-form" oninput="pfMark()">
+          <label>الاسم<input id="pfName" value="${esc(pfDraft.name)}"></label>
+          <label>اسم البراند<input id="pfBrand" value="${esc(pfDraft.brand)}"></label>
+          <label>الموبايل أو الإيميل (بتدخلي بيه)<input id="pfId" dir="ltr" value="${esc(pfDraft.id)}"></label>
+          <label>المحافظة<select id="pfGov"><option value="">—</option>${opts(GOVS,pfDraft.gov)}</select></label>
+          <label class="full">نبذة عن البراند<textarea id="pfBio" placeholder="مثلاً: فساتين صيفي قطن 100% بتصميمات خاصة">${esc(pfDraft.bio)}</textarea></label>
+          <label>صفحة فيسبوك<input id="pfFb" dir="ltr" placeholder="facebook.com/..." value="${esc(pfDraft.fb)}"></label>
+          <label>حساب إنستجرام<input id="pfIg" dir="ltr" placeholder="@username" value="${esc(pfDraft.ig)}"></label>
+          <label class="full">لون البروفايل<div class="pf-colors">${AV_COLORS.map(c=>`<button type="button" style="background:${c}" class="${c===pfDraft.color?'on':''}" onclick="pfColor('${c}',this)" aria-label="لون"></button>`).join('')}</div></label>
+        </div>
+        <div class="pf-save"><button class="btn coral" onclick="pfSave()">حفظ التعديلات</button><button class="btn ghost" onclick="render()">تراجع</button><span class="pf-dirty" id="pfDirty">● فيه تعديلات لسه ما اتحفظتش</span>
+        ${u.photo?`<button class="btn danger sm" style="margin-inline-start:auto" onclick="pfRemovePhoto()">شيلي الصورة</button>`:''}</div>
+      </div>
+      <div class="card"><h3>🔒 تغيير كلمة السر</h3>
+        <div class="pf-form">
+          <label class="full">كلمة السر الحالية${pwField('pfOld','كلمة السر الحالية','autocomplete="current-password"')}</label>
+          <label>الجديدة${pwField('pfNew','6 على الأقل','autocomplete="new-password"')}</label>
+          <label>تأكيدها${pwField('pfNew2','اكتبيها تاني','autocomplete="new-password"')}</label>
+        </div>
+        <div class="pf-save"><button class="btn" onclick="pfPassword()">غيّري كلمة السر</button><span class="pw-ok" id="pwOk">✓ اتغيرت</span></div>
+      </div>
+    </div>
+    <div class="pf-col">
+      <div class="card"><h3>📊 رحلتك لحد دلوقتي</h3>
+        <div class="pf-stats">
+          <div class="pf-stat"><div class="v">${days??'—'}</div><div class="l">يوم معانا</div></div>
+          <div class="pf-stat"><div class="v">${act.length}</div><div class="l">طلب</div></div>
+          <div class="pf-stat"><div class="v">${money(sales)}</div><div class="l">مبيعات اتسلّمت</div></div>
+          <div class="pf-stat"><div class="v">${db.customers.length}</div><div class="l">عميل</div></div>
+        </div>
+      </div>
+      <div class="card"><h3>🏅 إنجازاتك <span class="tag" style="margin-inline-start:auto">${got} من ${B.length}</span></h3>
+        <div class="badges">${B.map(([ic,t,d,v,goal,c])=>{const ok=v>=goal;return `<div class="bdg ${ok?'':'locked'}"><div class="m" style="background:${c};color:${c}"><span style="color:#fff;display:grid">${pfi(ic)}</span></div><div class="t">${t}</div><div class="d">${d}</div>${ok?'':`<div class="pr"><span style="width:${Math.min(100,v/goal*100)}%"></span></div>`}</div>`}).join('')}</div>
+      </div>
+    </div>
+  </div>`;
+}
+function pfMark(){document.getElementById('pfDirty').classList.add('show')}
+function pfColor(c,btn){pfDraft.color=c;document.querySelectorAll('.pf-colors button').forEach(b=>b.classList.toggle('on',b===btn));pfMark();
+  if(!currentUser.photo){const a=document.querySelector('#pfAv .avatar');if(a)a.style.background=c}}
+function pfSave(){
+  const name=val('pfName').trim(),brand=val('pfBrand').trim(),id=normId(val('pfId'));
+  if(!name)return toast('الاسم مطلوب');
+  if(!/^(01\d{9}|[^\s@]+@[^\s@]+\.[^\s@]+)$/.test(id))return toast('اكتبي رقم موبايل مصري صحيح أو إيميل صحيح');
+  const old=currentUser.id;
+  if(id!==old&&findUser(id))return toast('الرقم ده مستخدم في حساب تاني');
+  const patch={name,brand,id,gov:val('pfGov'),bio:val('pfBio').trim(),fb:val('pfFb').trim(),ig:val('pfIg').trim(),color:pfDraft.color};
+  if(id!==old){
+    if(!currentUser.legacy&&!currentUser.dataId)patch.dataId=old;   // البيانات تفضل في مكانها
+    const remembered=lsGet(SESSION_KEY)===old;
+    updateUser(patch);startSession(id,remembered);
+  }else updateUser(patch);
+  render();toast('البروفايل اتحدّث ✓');
+}
+function pfPhoto(input){
+  const f=input.files[0];if(!f)return;
+  if(!f.type.startsWith('image/'))return toast('اختاري صورة');
+  const r=new FileReader();
+  r.onload=()=>{const img=new Image();img.onload=()=>{
+    const S=220,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');
+    const sc=Math.max(S/img.width,S/img.height),w=img.width*sc,h=img.height*sc;
+    x.drawImage(img,(S-w)/2,(S-h)/2,w,h);
+    updateUser({photo:c.toDataURL('image/jpeg',.85)});render();toast('الصورة اتغيرت ✓');
+  };img.onerror=()=>toast('مقدرتش أفتح الصورة دي');img.src=r.result};
+  r.readAsDataURL(f);
+}
+function pfRemovePhoto(){ask('هتشيلي صورة البروفايل، ويرجع مكانها أول حرف من اسمك.',()=>{updateUser({photo:''});render()},'شيلي الصورة')}
+async function pfPassword(){
+  const o=val('pfOld'),n=val('pfNew'),n2=val('pfNew2');
+  if(await hashPw(o,currentUser.salt)!==currentUser.hash)return toast('كلمة السر الحالية مش صح');
+  if(n.length<6)return toast('كلمة السر الجديدة لازم تبقى 6 على الأقل');
+  if(n!==n2)return toast('كلمتين السر الجديدة مش زي بعض');
+  const salt=uid();updateUser({salt,hash:await hashPw(n,salt)});
+  ['pfOld','pfNew','pfNew2'].forEach(i=>document.getElementById(i).value='');
+  const ok=document.getElementById('pwOk');ok.style.display='inline';setTimeout(()=>ok.style.display='none',3000);toast('كلمة السر اتغيرت ✓');
+}
+
 /* ---------- التسجيل والدخول ---------- */
 const USER_KEY='nezamy_user_v1',USERS_KEY='nezamy_users_v1',SESSION_KEY='nezamy_session_v2',LAST_KEY='nezamy_last_v1';
 let currentUser=null,memSession=null,authMode=null;
@@ -795,7 +988,7 @@ function getUsers(){
 }
 function saveUsers(list){lsSet(USERS_KEY,JSON.stringify(list))}
 const findUser=id=>getUsers().find(u=>u.id===id);
-const dataKeyFor=u=>u.legacy?KEY:KEY+'__'+u.id;      // كل حساب ليه بياناته لوحده
+const dataKeyFor=u=>u.legacy?KEY:KEY+'__'+(u.dataId||u.id);      // كل حساب ليه بياناته لوحده
 function sessionUser(){let id=null;try{id=localStorage.getItem(SESSION_KEY)||sessionStorage.getItem(SESSION_KEY)}catch(e){id=memSession}return id?findUser(id):null}
 function startSession(id,remember){memSession=id;try{(remember?localStorage:sessionStorage).setItem(SESSION_KEY,id)}catch(e){}lsSet(LAST_KEY,id)}
 function endSession(){memSession=null;try{localStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(SESSION_KEY)}catch(e){}}
@@ -853,7 +1046,7 @@ function showAuth(mode){
   }else{
     const last=findUser(lsGet(LAST_KEY))||users[0];
     box.innerHTML=`${authTabs()}<h2>نورتي تاني ✨</h2><div class="sub">سجّلي دخول علشان تكمّلي شغلك</div>
-    ${last?`<div class="who-card">${avatar(last.name)}<div><div style="font-weight:700">${esc(last.brand||last.name)}</div><div class="muted small" dir="ltr" style="text-align:right">${esc(last.brand?last.name:last.id)}</div></div>${users.length>1?`<span class="tag" style="margin-inline-start:auto">${users.length} حسابات على الجهاز</span>`:''}</div>`:''}
+    ${last?`<div class="who-card">${userAvatar(last)}<div><div style="font-weight:700">${esc(last.brand||last.name)}</div><div class="muted small" dir="ltr" style="text-align:right">${esc(last.brand?last.name:last.id)}</div></div>${users.length>1?`<span class="tag" style="margin-inline-start:auto">${users.length} حسابات على الجهاز</span>`:''}</div>`:''}
     <form onsubmit="event.preventDefault();doLogin()">
       <div class="auth-err" id="authErr"></div>
       <label>الموبايل أو الإيميل${field('liId','phone',`dir="ltr" placeholder="01xxxxxxxxx" value="${esc(last?last.id:'')}" autocomplete="username" oninput="updateWho(this.value)"`)}</label>
@@ -870,7 +1063,7 @@ function showAuth(mode){
 function updateWho(v){
   const u=findUser(normId(v));const w=document.querySelector('#authBox .who-card');if(!w)return;
   w.style.opacity=u?1:.35;
-  if(u)w.innerHTML=`${avatar(u.name)}<div><div style="font-weight:700">${esc(u.brand||u.name)}</div><div class="muted small" dir="ltr" style="text-align:right">${esc(u.brand?u.name:u.id)}</div></div>`;
+  if(u)w.innerHTML=`${userAvatar(u)}<div><div style="font-weight:700">${esc(u.brand||u.name)}</div><div class="muted small" dir="ltr" style="text-align:right">${esc(u.brand?u.name:u.id)}</div></div>`;
 }
 async function doSignup(){
   const name=val('suName').trim(),brand=val('suBrand').trim(),id=normId(val('suId')),pw=val('suPw'),pw2=val('suPw2');
@@ -891,12 +1084,16 @@ async function doLogin(){
   startSession(id,document.getElementById('liRemember').checked);enterApp();
 }
 function logout(){ask('هتخرجي من حسابك، وهتحتاجي كلمة السر علشان تدخلي تاني.',()=>{endSession();currentUser=null;db=emptyDb();showAuth('login')},'تسجيل خروج')}
+function refreshUserBox(){
+  const u=currentUser;if(!u)return;
+  document.getElementById('userBox').innerHTML=`<div class="who-click" onclick="setTab('profile')" title="البروفايل">${userAvatar(u)}<div style="min-width:0"><div class="n">${esc(u.name)}</div><div class="b">${esc(u.brand||'عرض البروفايل')}</div></div></div><button title="تسجيل خروج" aria-label="تسجيل خروج" onclick="logout()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17 5 12l5-5"/><path d="M5 12h11"/></svg></button>`;
+}
 function enterApp(){
   currentUser=sessionUser();if(!currentUser){showAuth();return}
   DATA_KEY=dataKeyFor(currentUser);db=load()||emptyDb();
   orderFilter='all';orderSearch='';
   document.getElementById('auth').classList.remove('open');
-  document.getElementById('userBox').innerHTML=`${avatar(currentUser.name)}<div><div class="n">${esc(currentUser.name)}</div><div class="b">${esc(currentUser.brand||'')}</div></div><button title="تسجيل خروج" aria-label="تسجيل خروج" onclick="logout()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17 5 12l5-5"/><path d="M5 12h11"/></svg></button>`;
+  refreshUserBox();
   setTab('dashboard');
 }
 
