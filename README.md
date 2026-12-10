@@ -1,42 +1,63 @@
-# ERP Suite Dashboard
+# ERP Suite
 
-A React + TypeScript front end for a modular ERP: sign-in, a company dashboard and 13 modules rolled out over five phases.
+An ERP for a building-materials manufacturer in Egypt, built with **Laravel 12**, **Inertia 3** and **React 19**, on **MySQL**.
+The interface works in English and Arabic: choosing عربي switches the whole app to Arabic, right to left.
 
-| Phase | Modules |
-| --- | --- |
-| 1 · Foundation & Core | Dashboard, Finance, Human Resources, Inventory |
-| 2 · Operations | Sales, Procurement, Production |
-| 3 · Integration | CRM, Supply Chain, Projects, Approvals, Integrations |
-| 4 · Insights | Analytics & BI |
-| 5 · Rollout | Administration |
+## Status by phase
 
-## Getting started
+| Phase | Modules | State |
+| --- | --- | --- |
+| 0 · Foundation | Sign-in, roles and permissions, Arabic/English, master data, audit log | **Done** |
+| 1 · Core | **Finance** (invoices, supplier bills, payments, general ledger, trial balance) | **Done** |
+| 1 · Core | Human Resources, Inventory | Screens with sample data |
+| 2 · Operations | Sales, Procurement, Production | Screens with sample data |
+| 3 · Integration | CRM, Supply Chain, Projects, Approvals, Integrations | Screens with sample data |
+| 4–5 · Insights & rollout | Analytics, Administration | Screens with sample data |
+
+Pages still on sample data show a notice at the top.
+
+## Run it locally
+
+Needs PHP 8.2+, Composer, Node 20+ and MySQL 8.
 
 ```bash
+composer install
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # type-check and production build into dist/
+cp .env.example .env          # then set DB_USERNAME / DB_PASSWORD if needed
+php artisan key:generate
+php artisan migrate --seed    # creates the tables and 12 months of sample finance data
+npm run dev                   # terminal 1
+php artisan serve             # terminal 2 → http://localhost:8000
 ```
 
-Open `/sign-in` for the sign-in screen; every other route renders inside the shared app shell.
+Seeded accounts for local development (password `password` for all):
 
-## Structure
+| Email | Role | Can |
+| --- | --- | --- |
+| admin@erp.test | Administrator | Everything |
+| mona@erp.test | Finance manager | Create, issue and pay invoices and bills, post journal entries |
+| ahmed@erp.test | Accountant | Create drafts only |
+| viewer@erp.test | Viewer | Read only |
 
+## How Finance works
+
+- Every money movement goes through `App\Services\LedgerService`, which accepts only balanced double entries (debits = credits) and refuses heading accounts.
+- **Invoice**: draft → issue (Dr Receivables / Cr Sales + VAT output) → payments (Dr Bank / Cr Receivables) → paid.
+- **Supplier bill**: draft → approve (Dr Expense + VAT input / Cr Payables) → payments (Dr Payables / Cr Bank) → paid.
+- Amounts are calculated in piastres so totals never drift. VAT defaults to 14%.
+- "Overdue" is worked out from the due date; it is not a stored status.
+- Creates, updates, issues, approvals and sign-ins are written to `audit_logs`.
+
+## Arabic
+
+- UI text is written in English in the code and translated through `lang/ar.json` (shared with Laravel's `__()`).
+- In React, use `const { t } = useI18n()`; the shared components (`PageHeader`, `Card`, `Table`, `Badge`, …) translate plain strings for you.
+- The chosen language is kept in the session and on the user's account; `<html lang dir>` follows it.
+- Layout uses logical CSS properties (`inset-inline-end`, `text-align: end`, …) so it mirrors in Arabic.
+
+## Checks
+
+```bash
+php artisan test     # uses the erp_system_test database
+npm run build        # type-checks and builds
 ```
-src/
-  App.tsx               routes
-  components/
-    AppLayout.tsx       sidebar, top bar and page outlet
-    Icon.tsx            stroke icon set
-    ui.tsx              shared building blocks: PageHeader, Tabs, StatGrid, Card,
-                        Badge, Avatar, Table, List, BarList, BarChart, Steps, useChips
-  data/navigation.ts    module list, phases and routes (drives sidebar, breadcrumbs, tiles)
-  pages/                one file per screen
-  styles/global.css     design tokens (colors, radii, font) and component styles
-```
-
-The data on each page is sample data kept next to the page that shows it, ready to be swapped for API calls.
-
-## Design tokens
-
-Ink `#1B1830` · muted `#625E78` · border `#E7E4F0` · background `#F6F5FB` · brand `#3A306F` · brand dark `#211A45` · accent `#8F7FD6` · warning `#C8641E`. Type is Inter. Status badges use five tones: green, amber, red, purple and neutral.
